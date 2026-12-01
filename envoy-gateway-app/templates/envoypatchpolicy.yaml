@@ -22,17 +22,5 @@ spec:
   priority: {{ . }}
   {{- end }}
   jsonPatches:
-  {{- range .patches }}
-    - type: {{ .type }}
-      name: {{ .name }}
-      operation:
-        op: {{ .operation.op }}
-        path: {{ .operation.path }}
-        {{- with .operation.from }}
-        from: {{ . }}
-        {{- end }}
-        {{- if hasKey .operation "value" }}
-        value: {{ .operation.value | toJson }}
-        {{- end }}
-  {{- end }}
+    {{- toYaml .patches | nindent 4 }}
 {{- end }}
