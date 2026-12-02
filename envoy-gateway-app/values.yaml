@@ -545,6 +545,14 @@ envoyPatchPolicies:
   #         op: add                  # add, remove, replace, move, copy
   #         path: "/default_filter_chain/filters/0/typed_config/drain_timeout"
   #         value: "300s"
+  #     # jsonPath (optionnel) : sélectionne plusieurs emplacements, path est ajouté au bout de chaque résultat
+  #     - type: type.googleapis.com/envoy.config.listener.v3.Listener
+  #       name: "envoy-gateway-system/my-gateway/listener-name"
+  #       operation:
+  #         op: add
+  #         jsonPath: "$.filter_chains[*].filters[?(@.name=='envoy.filters.network.http_connection_manager')].typed_config"
+  #         path: "/max_request_headers_kb"
+  #         value: 96
   #     - type: Cluster
   #       name: "my-service/my-namespace/443"
   #       operation:
